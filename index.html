@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ŞEHİR TAHMİN OYUNU</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="window-titlebar">
+      <span class="window-title">ŞEHİR TAHMİN OYUNU</span>
+    </header>
+
+    <main class="game-container">
+      <h1 class="main-heading">ŞEHİR TAHMİN OYUNU</h1>
+
+      <button id="btnYeniOyun" class="btn-gold btn-start" type="button">
+        ▶ YENİ OYUNA BAŞLA
+      </button>
+
+      <section class="top-grid">
+        <fieldset class="panel oyun-alani">
+          <legend>OYUN ALANI</legend>
+          <div id="harfKutulari" class="harf-kutulari" aria-live="polite"></div>
+          <p id="ipucuMetni" class="ipucu-metni"></p>
+          <p id="durumBanner" class="durum-banner" aria-live="polite"></p>
+        </fieldset>
+
+        <aside class="stat-stack">
+          <div id="puanKutusu" class="stat-box">PUAN : 0</div>
+          <div id="sureKutusu" class="stat-box">SÜRE : 120 SN</div>
+          <div id="seriKutusu" class="stat-box stat-small">BİLEN İL : 0 / 81</div>
+        </aside>
+      </section>
+
+      <fieldset class="panel cevap-alani">
+        <legend>CEVAP ALANI</legend>
+
+        <div class="cevap-grid">
+          <div class="cevap-sol">
+            <div class="input-row">
+              <input
+                id="inputHarf"
+                class="text-input"
+                type="text"
+                maxlength="1"
+                placeholder="HARF GİR"
+                autocomplete="off"
+              />
+              <input
+                id="inputSehir"
+                class="text-input"
+                type="text"
+                placeholder="ŞEHİR TAHMİNİ"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="button-row">
+              <button id="btnHarfGir" class="btn-gold" type="button">HARF GİR</button>
+              <button id="btnTahminEt" class="btn-gold" type="button">TAHMİN ET</button>
+            </div>
+
+            <button id="btnIpucuAl" class="btn-gold btn-full" type="button">
+              İPUCU AL
+            </button>
+          </div>
+
+          <div class="cevap-sag">
+            <div id="girilenHarflerKutusu" class="stat-box info-box">
+              GİRİLEN HARFLER :
+            </div>
+            <div id="kalanHakKutusu" class="stat-box info-box">
+              KALAN HAK : 5
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modalBaslik">Uyarı</span>
+      </div>
+      <div class="modal-body">
+        <span class="modal-icon" aria-hidden="true">⚠</span>
+        <p id="modalMesaj">Lütfen bir harf veya şehir adı girin.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="modalTamam" class="modal-btn" type="button">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
